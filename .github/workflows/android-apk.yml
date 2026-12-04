@@ -20,7 +20,7 @@ jobs:
         run: |
           APP_VERSION="0.0.${GITHUB_RUN_NUMBER}"
           echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
-          node -e "const fs=require('fs');const p='app.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.expo.version=process.env.APP_VERSION;j.expo.android=j.expo.android||{};j.expo.android.versionCode=parseInt(process.env.GITHUB_RUN_NUMBER,10);fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');console.log(j.expo.version,j.expo.android.versionCode);"
+          node -e "const fs=require('fs');const p='app.json';const j=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));j.expo.version=process.env.APP_VERSION;j.expo.android=j.expo.android||{};j.expo.android.versionCode=parseInt(process.env.GITHUB_RUN_NUMBER,10);fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');console.log(j.expo.version,j.expo.android.versionCode);"
       - run: npx expo prebuild --platform android --no-install
       - uses: actions/setup-java@v4
         with:

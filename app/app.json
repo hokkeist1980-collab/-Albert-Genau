@@ -1,4 +1,4 @@
-﻿{
+{
   "expo": {
     "name": "Монтаж Albert Genau",
     "slug": "montazh-albert-genau",
@@ -11,7 +11,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#F5F7F4"
     },
-    "ios": { "supportsTablet": true },
+    "ios": {
+      "supportsTablet": true
+    },
     "android": {
       "package": "com.albertgenau.montazh",
       "adaptiveIcon": {
@@ -22,6 +24,8 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": { "favicon": "./assets/favicon.png" }
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
   }
 }
