@@ -1,0 +1,15 @@
+﻿export const palette = {
+  bg: '#F5F7F4',
+  card: '#FFFFFF',
+  ink: '#1E2B24',
+  muted: '#66756D',
+  line: '#DCE6DE',
+  green: '#2E6B4F',
+  greenSoft: '#E7F1EC',
+  amber: '#C98A2A',
+  amberSoft: '#FBF1DF',
+  red: '#C9544A',
+  redSoft: '#FBEAE8',
+  blue: '#3A7D9A',
+  blueSoft: '#E8F2F7',
+};
