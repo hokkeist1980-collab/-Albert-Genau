@@ -96,7 +96,7 @@ export default function App() {
       {tab === 'safety' && (
         <ScrollView contentContainerStyle={s.page}>
           <Text style={s.sectionTitle}>Безопасность и контроль</Text>
-          <Image source={require('./assets/guide/slidernext/illus-safety.jpg')} style={s.hero} resizeMode="cover" />
+          <Image source={guide.safetyImage || guide.cover} style={s.hero} resizeMode="cover" />
           <View style={[s.card, {backgroundColor: palette.redSoft, borderColor:'#F2D4D1'}]}>
             <Text style={s.warnTitle}>⚠️ Безопасность прежде всего</Text>
             {guide.safety.map(t => <Bullet key={t} text={t} color={palette.red} />)}
