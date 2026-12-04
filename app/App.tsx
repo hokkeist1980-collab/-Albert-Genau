@@ -1,7 +1,6 @@
 ﻿import { StatusBar } from 'expo-status-bar';
 import React, { useMemo, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Image } from 'expo-image';
+import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { guides, Guide, Step } from './src/data/guides';
 import { palette } from './src/theme/colors';
 
@@ -30,7 +29,7 @@ export default function App() {
           <Text style={s.sectionTitle}>Системы</Text>
           {guides.map(g => (
             <TouchableOpacity key={g.id} style={s.sysCard} onPress={() => selectGuide(g)} activeOpacity={0.85}>
-              <Image source={g.cover} style={s.sysCover} contentFit="cover" />
+              <Image source={g.cover} style={s.sysCover} resizeMode="cover" />
               <View style={{ flex: 1 }}>
                 <Text style={s.sysBrand}>{g.brand}</Text>
                 <Text style={s.sysName}>{g.system}</Text>
@@ -53,7 +52,7 @@ export default function App() {
         <ScrollView contentContainerStyle={s.page}>
           <Text style={s.kicker}>{guide.brand} · {guide.system}</Text>
           <Text style={s.sectionTitle}>Обзор</Text>
-          <Image source={guide.cover} style={s.hero} contentFit="cover" />
+          <Image source={guide.cover} style={s.hero} resizeMode="cover" />
           <View style={s.grid}>
             {guide.overview.map(o => (
               <View key={o.title} style={s.infoCard}>
@@ -97,7 +96,7 @@ export default function App() {
       {tab === 'safety' && (
         <ScrollView contentContainerStyle={s.page}>
           <Text style={s.sectionTitle}>Безопасность и контроль</Text>
-          <Image source={require('./assets/guide/slidernext/illus-safety.jpg')} style={s.hero} contentFit="cover" />
+          <Image source={require('./assets/guide/slidernext/illus-safety.jpg')} style={s.hero} resizeMode="cover" />
           <View style={[s.card, {backgroundColor: palette.redSoft, borderColor:'#F2D4D1'}]}>
             <Text style={s.warnTitle}>⚠️ Безопасность прежде всего</Text>
             {guide.safety.map(t => <Bullet key={t} text={t} color={palette.red} />)}
@@ -137,7 +136,7 @@ function Bullet({text, color}:{text:string;color:string}) {
 function StepCard({step, index, total}:{step:Step; index:number; total:number}) {
   return (
     <View style={s.stepCard}>
-      {step.image ? <Image source={step.image} style={s.stepImg} contentFit="cover" /> : null}
+      {step.image ? <Image source={step.image} style={s.stepImg} resizeMode="cover" /> : null}
       <View style={s.stepBody}>
         <View style={s.stepMeta}><Text style={s.stepNum}>ШАГ {index+1} / {total}</Text></View>
         <Text style={s.stepTitle}>{step.title}</Text>
@@ -215,3 +214,4 @@ const s = StyleSheet.create({
   tabT:{fontSize:11, color:palette.muted, marginTop:2, fontWeight:'600'},
   tabTOn:{color:palette.green, fontWeight:'800'},
 });
+
